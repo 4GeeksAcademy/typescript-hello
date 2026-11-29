@@ -177,20 +177,11 @@ if (typeof document !== "undefined") {
               if (userReservedSeats.has(seatKey)) {
                 seatingMatrix[rowIndex][columnIndex] = 0;
                 userReservedSeats.delete(seatKey);
-                showMessage(`Reservation cancelled: row ${rowIndex + 1}, column ${columnIndex + 1} is available.`);
               } else {
-                showMessage(reserveSeat(
-                  seatingMatrix,
-                  rowIndex + 1,
-                  columnIndex + 1,
-                ));
+                showMessage("seat already taken");
               }
             } else {
-              showMessage(reserveSeat(
-                seatingMatrix,
-                rowIndex + 1,
-                columnIndex + 1,
-              ));
+              reserveSeat(seatingMatrix, rowIndex + 1, columnIndex + 1);
               userReservedSeats.add(seatKey);
             }
             renderSeatMap();
@@ -211,7 +202,7 @@ if (typeof document !== "undefined") {
 
       if (result.found) {
         renderSeatMap(result);
-        showMessage(`First pair: row ${result.row}, seats ${result.firstColumn} and ${result.secondColumn}.`);
+        showMessage(`adjacent seat found: row ${result.row}, seats ${result.firstColumn} and ${result.secondColumn}.`);
       } else {
         renderSeatMap();
         showMessage(result.message);
